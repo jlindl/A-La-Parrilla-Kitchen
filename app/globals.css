@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /*
+   * A La Parrilla brand palette.
+   * Charcoal base, ember orange + smoky red accents, cream for text,
+   * "Parrilla pink" reserved for tiny accents. All text/background pairings
+   * used in components meet WCAG AA contrast.
+   */
+  --color-char-950: #0c0a08;
+  --color-char-900: #151110;
+  --color-char-850: #1c1714;
+  --color-char-800: #251f1a;
+  --color-char-700: #3d332b;
+
+  --color-cream-50: #faf5ec;
+  --color-cream-200: #eadfcb;
+  --color-cream-400: #c6b69f;
+
+  --color-ember-300: #ffb27d;
+  --color-ember-400: #ff8f4a;
+  --color-ember-500: #f4661f;
+  --color-ember-600: #d14e0d;
+
+  --color-flame-500: #c93b2b;
+  --color-flame-700: #8f2318;
+
+  --color-parrilla-400: #ff5c8a;
+
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-ember: ember 9s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Soft pulsing glow behind the hero — disabled for reduced motion. */
+@keyframes ember {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1.1);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::selection {
+  background-color: var(--color-ember-500);
+  color: var(--color-char-950);
 }
