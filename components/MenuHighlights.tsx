@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ORDER_LINKS } from "@/lib/config";
 import { IMAGES } from "@/lib/images";
 import { HIGHLIGHTS, formatPrice } from "@/lib/menu";
 import OrderCTAs from "./OrderCTAs";
@@ -21,8 +22,10 @@ export default function MenuHighlights() {
             return (
               <li key={dish.name}>
                 <a
-                  href="#order"
-                  aria-label={`${dish.name}, ${formatPrice(dish.price)} — jump to ordering options`}
+                  href={ORDER_LINKS.ORDER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${dish.name}, ${formatPrice(dish.price)} — order on ${ORDER_LINKS.ORDER_PLATFORM} (opens in a new tab)`}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-cream-50/10 bg-char-900 transition-colors hover:border-ember-500/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">

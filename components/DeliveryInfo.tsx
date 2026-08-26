@@ -25,10 +25,9 @@ export default function DeliveryInfo() {
             <ClockIcon className="size-6 text-ember-400" />
             <h3 className="mt-4 text-lg font-bold text-cream-50">Delivery</h3>
             <p className="mt-2 text-sm leading-relaxed text-cream-400">
-              Hot from the smoker to your door — order direct or through
-              Deliveroo and Uber Eats. Delivery areas, times and fees vary a
-              little by platform, so pop your postcode in at checkout to check
-              yours.
+              Hot from the smoker to your door — order through Deliveroo and
+              follow your rider the whole way. Delivery areas, times and fees
+              vary a little by postcode, so pop yours in at checkout to check.
             </p>
           </div>
 

@@ -6,18 +6,6 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
-  images: {
-    // Temporary placeholder photography is served from Unsplash (see
-    // lib/images.ts). When the real product shoot lands — local files in
-    // /public or a CDN — update or remove this pattern accordingly.
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/**",
-      },
-    ],
-  },
 };
 
 export default nextConfig;

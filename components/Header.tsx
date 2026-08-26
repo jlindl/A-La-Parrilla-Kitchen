@@ -39,7 +39,7 @@ export default function Header() {
         </nav>
 
         <a
-          href={ORDER_LINKS.ORDER_DIRECT_URL}
+          href={ORDER_LINKS.ORDER_URL}
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex shrink-0 items-center rounded-full bg-ember-500 px-5 py-2.5 text-sm font-bold text-char-950 transition-colors hover:bg-ember-400 ${focusRing}`}

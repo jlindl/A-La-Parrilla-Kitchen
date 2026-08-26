@@ -27,7 +27,7 @@ const jsonLd = {
   },
   potentialAction: {
     "@type": "OrderAction",
-    target: ORDER_LINKS.ORDER_DIRECT_URL,
+    target: ORDER_LINKS.ORDER_URL,
   },
 };
 

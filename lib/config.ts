@@ -6,20 +6,21 @@
  * updates everywhere on the page.
  */
 
+/** Live Deliveroo store page — the only ordering channel that is live today. */
+const DELIVEROO_URL =
+  "https://deliveroo.co.uk/menu/birmingham/vauxhall-duddeston/a-la-parrilla-kitchen-260-windsor-street";
+
 export const ORDER_LINKS = {
   /**
-   * Our own ordering platform — always the primary CTA (best value for the
-   * customer, no marketplace commission baked into prices).
-   * TODO: replace with the live direct-ordering URL when it launches.
+   * Single ordering destination — every "order" CTA on the site points here.
+   * Swap this value when direct ordering (or another platform) goes live.
    */
-  ORDER_DIRECT_URL: "https://order.alaparrillakitchen.co.uk",
+  ORDER_URL: DELIVEROO_URL,
 
-  /** Live Deliveroo store page. */
-  DELIVEROO_URL:
-    "https://deliveroo.co.uk/menu/birmingham/vauxhall-duddeston/a-la-parrilla-kitchen-260-windsor-street",
+  /** Name of the platform ORDER_URL points at, used in button/label copy. */
+  ORDER_PLATFORM: "Deliveroo",
 
-  /** TODO: replace with the real Uber Eats store URL once the listing is live. */
-  UBER_EATS_URL: "https://www.ubereats.com/",
+  DELIVEROO_URL,
 } as const;
 
 export const BUSINESS = {

@@ -12,8 +12,8 @@ export default function About() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 md:grid-cols-2 lg:px-8">
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-cream-50/10 md:order-last md:aspect-[4/5]">
           <Image
-            src={IMAGES.fire.src}
-            alt={IMAGES.fire.alt}
+            src={IMAGES.story.src}
+            alt={IMAGES.story.alt}
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover"

@@ -1,8 +1,8 @@
 import { ORDER_LINKS } from "@/lib/config";
 
 /**
- * The three ordering routes as a reusable button cluster.
- * Order Direct is always the visually primary option.
+ * The ordering CTA cluster. One destination — the live Deliveroo store —
+ * with a secondary link into the menu for people still browsing.
  */
 
 type OrderCTAsProps = {
@@ -43,34 +43,19 @@ export default function OrderCTAs({
   return (
     <div className={`${wrapper} ${className}`}>
       <a
-        href={ORDER_LINKS.ORDER_DIRECT_URL}
+        href={ORDER_LINKS.ORDER_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={primary}
       >
-        Order Direct
+        Order on {ORDER_LINKS.ORDER_PLATFORM}
         <span className="rounded-full bg-char-950/90 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-widest text-ember-300">
-          Best value
+          ~30 mins
         </span>
         <span className="sr-only">(opens in a new tab)</span>
       </a>
-      <a
-        href={ORDER_LINKS.DELIVEROO_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={secondary}
-      >
-        Deliveroo
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
-      <a
-        href={ORDER_LINKS.UBER_EATS_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={secondary}
-      >
-        Uber Eats
-        <span className="sr-only">(opens in a new tab)</span>
+      <a href="#menu" className={secondary}>
+        View the menu
       </a>
     </div>
   );

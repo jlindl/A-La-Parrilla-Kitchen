@@ -18,8 +18,8 @@ const POINTS = [
   },
   {
     icon: TagIcon,
-    title: "Order direct & save",
-    sub: "Skip the marketplace fees",
+    title: "Order in one tap",
+    sub: "Live tracking on Deliveroo",
   },
 ];
 

@@ -75,8 +75,8 @@ export default function Footer() {
             <strong className="font-semibold text-cream-200">Allergens:</strong>{" "}
             allergen information is available for every dish. If you have a
             food allergy or intolerance, please check the allergen details on
-            your chosen ordering platform — or message us — before you place
-            your order.
+            our Deliveroo listing — or message us — before you place your
+            order.
           </p>
           <p className="mt-3">
             © {year} {BUSINESS.name} · Delivery &amp; collection only ·{" "}

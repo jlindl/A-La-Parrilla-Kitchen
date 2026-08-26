@@ -14,10 +14,12 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover"
         />
-        {/* Darkening gradient keeps text at WCAG AA over the photo. */}
+        {/* Darkening gradient keeps text at WCAG AA over the photo. The real
+            product shots are lit bright on a pale background, so this scrim
+            runs heavier than a moody stock photo would need. */}
         <div
           aria-hidden
-          className="absolute inset-0 bg-linear-to-t from-char-950 via-char-950/65 to-char-950/30"
+          className="absolute inset-0 bg-linear-to-t from-char-950 via-char-950/85 to-char-950/60"
         />
         {/* Soft ember glow. */}
         <div
