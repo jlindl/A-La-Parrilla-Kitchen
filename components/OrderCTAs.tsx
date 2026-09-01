@@ -1,8 +1,8 @@
-import { ORDER_LINKS } from "@/lib/config";
+import { ORDER_PLATFORMS } from "@/lib/config";
 
 /**
- * The ordering CTA cluster. One destination — the live Deliveroo store —
- * with a secondary link into the menu for people still browsing.
+ * The ordering CTA cluster — one button per live app. Deliveroo leads,
+ * since the on-site menu mirrors its listing.
  */
 
 type OrderCTAsProps = {
@@ -34,7 +34,7 @@ export default function OrderCTAs({
 
   const primary = `${
     isHero ? "px-8 py-4 text-lg" : "px-6 py-3 text-base"
-  } inline-flex items-center justify-center gap-2.5 rounded-full bg-ember-500 font-bold text-char-950 shadow-lg shadow-ember-600/25 transition-colors hover:bg-ember-400 ${focusRing}`;
+  } inline-flex items-center justify-center rounded-full bg-ember-500 font-bold text-char-950 shadow-lg shadow-ember-600/25 transition-colors hover:bg-ember-400 ${focusRing}`;
 
   const secondary = `${
     isHero ? "px-6 py-4 text-base" : "px-5 py-3 text-sm"
@@ -42,21 +42,18 @@ export default function OrderCTAs({
 
   return (
     <div className={`${wrapper} ${className}`}>
-      <a
-        href={ORDER_LINKS.ORDER_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={primary}
-      >
-        Order on {ORDER_LINKS.ORDER_PLATFORM}
-        <span className="rounded-full bg-char-950/90 px-2.5 py-1 text-[0.65rem] font-extrabold uppercase tracking-widest text-ember-300">
-          ~30 mins
-        </span>
-        <span className="sr-only">(opens in a new tab)</span>
-      </a>
-      <a href="#menu" className={secondary}>
-        View the menu
-      </a>
+      {ORDER_PLATFORMS.map((platform, index) => (
+        <a
+          key={platform.id}
+          href={platform.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={index === 0 ? primary : secondary}
+        >
+          Order on {platform.name}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ))}
     </div>
   );
 }

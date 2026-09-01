@@ -20,13 +20,13 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(BUSINESS.siteUrl),
-  title: "A La Parrilla Kitchen — Colombian Smokehouse, Birmingham | Order Online",
+  title: "A La Parrilla Kitchen — Smoked and Grilled, Birmingham | Order Online",
   description:
-    "Slow-smoked brisket, crispy pork belly, birria tacos and Colombian empanadas, cooked over real fire in Birmingham. Delivery & collection only — order direct and skip the extra fees.",
+    "Slow-smoked brisket, crispy pork belly, birria tacos and empanadas, cooked over real fire in Birmingham. Delivery & collection only — order on Deliveroo or Uber Eats.",
   openGraph: {
-    title: "A La Parrilla Kitchen — Colombian Smokehouse, Birmingham",
+    title: "A La Parrilla Kitchen — Smoked and Grilled, Birmingham",
     description:
-      "Slow-smoked meats over real fire. Delivery & collection across Birmingham — order direct for the best value.",
+      "Slow-smoked meats over real fire. Delivery & collection across Birmingham — order on Deliveroo or Uber Eats.",
     url: BUSINESS.siteUrl,
     siteName: BUSINESS.name,
     locale: "en_GB",

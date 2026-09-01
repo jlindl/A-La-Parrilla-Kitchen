@@ -1,24 +1,8 @@
-import { BUSINESS, ORDER_LINKS } from "@/lib/config";
+import { BUSINESS, ORDER_PLATFORMS } from "@/lib/config";
 import SectionHeading from "./SectionHeading";
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember-400";
-
-/** Supporting points shown beside the single ordering CTA. */
-const POINTS = [
-  {
-    title: "Delivery to your door",
-    body: "Hot from the smoker, with live rider tracking the whole way. Pop your postcode in to check your area.",
-  },
-  {
-    title: "Collection from the kitchen",
-    body: `Order ahead and pick it up yourself at ${BUSINESS.addressLine}.`,
-  },
-  {
-    title: "Allergen info as you order",
-    body: "Every dish carries its allergen details on the listing — check before you check out.",
-  },
-];
 
 export default function OrderOptions() {
   return (
@@ -28,32 +12,40 @@ export default function OrderOptions() {
           id="order-heading"
           eyebrow="Get it while it's smoking"
           title="How to order"
-          sub={`Ordering is on ${ORDER_LINKS.ORDER_PLATFORM} — one tap and the parrilla is on its way.`}
+          sub="Order on Deliveroo or Uber Eats — whichever app you already have. Same fire, same food, either way."
         />
 
-        <div className="mt-12 grid items-center gap-6 rounded-2xl border-2 border-ember-500 bg-char-900 p-6 shadow-xl shadow-ember-600/10 sm:p-8 md:grid-cols-[1fr_auto] md:gap-10">
-          <ul className="grid gap-5 sm:grid-cols-3 md:gap-6">
-            {POINTS.map((point) => (
-              <li key={point.title}>
-                <h3 className="font-display text-lg uppercase tracking-wide text-cream-50">
-                  {point.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-cream-400">
-                  {point.body}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href={ORDER_LINKS.ORDER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex w-full items-center justify-center rounded-full bg-ember-500 px-8 py-4 text-lg font-bold text-char-950 shadow-lg shadow-ember-600/25 transition-colors hover:bg-ember-400 md:w-auto ${focusRing}`}
-          >
-            Order on {ORDER_LINKS.ORDER_PLATFORM}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+          {ORDER_PLATFORMS.map((platform, index) => (
+            <div
+              key={platform.id}
+              className={`flex flex-col gap-4 rounded-2xl bg-char-900 p-6 sm:p-8 ${
+                index === 0
+                  ? "border-2 border-ember-500 shadow-xl shadow-ember-600/10"
+                  : "border border-cream-50/10"
+              }`}
+            >
+              <h3 className="font-display text-2xl uppercase tracking-wide text-cream-50">
+                {platform.name}
+              </h3>
+              <p className="flex-1 text-sm leading-relaxed text-cream-400">
+                {platform.blurb}
+              </p>
+              <a
+                href={platform.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 font-bold transition-colors ${focusRing} ${
+                  index === 0
+                    ? "bg-ember-500 text-char-950 shadow-lg shadow-ember-600/25 hover:bg-ember-400"
+                    : "border border-cream-50/25 bg-char-850 font-semibold text-cream-50 hover:border-ember-400/70 hover:text-ember-300"
+                }`}
+              >
+                Order on {platform.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          ))}
         </div>
 
         <p className="mt-8 text-center text-sm text-cream-400">

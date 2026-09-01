@@ -8,16 +8,16 @@ import MenuSection from "@/components/MenuSection";
 import MobileOrderBar from "@/components/MobileOrderBar";
 import OrderOptions from "@/components/OrderOptions";
 import TrustBar from "@/components/TrustBar";
-import { BUSINESS, ORDER_LINKS } from "@/lib/config";
+import { BUSINESS, OPENING_HOURS, ORDER_PLATFORMS } from "@/lib/config";
 
 /** Local-business structured data for search engines. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   name: BUSINESS.name,
-  servesCuisine: ["Colombian", "Latin American", "Barbecue"],
+  servesCuisine: ["Barbecue", "Grill", "Smokehouse"],
   url: BUSINESS.siteUrl,
-  sameAs: [BUSINESS.instagramUrl],
+  sameAs: [BUSINESS.instagramUrl, BUSINESS.tiktokUrl],
   address: {
     "@type": "PostalAddress",
     streetAddress: "260 Windsor Street",
@@ -25,10 +25,17 @@ const jsonLd = {
     postalCode: "B7 4DX",
     addressCountry: "GB",
   },
-  potentialAction: {
+  openingHoursSpecification: OPENING_HOURS.spec.map((slot) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: slot.days,
+    opens: slot.opens,
+    closes: slot.closes,
+  })),
+  potentialAction: ORDER_PLATFORMS.map((platform) => ({
     "@type": "OrderAction",
-    target: ORDER_LINKS.ORDER_URL,
-  },
+    target: platform.url,
+    deliveryMethod: "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet",
+  })),
 };
 
 export default function HomePage() {

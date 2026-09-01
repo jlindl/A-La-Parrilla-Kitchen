@@ -1,5 +1,11 @@
-import { BUSINESS } from "@/lib/config";
-import { ClockIcon, InstagramIcon, MapPinIcon } from "./Icons";
+import { BUSINESS, OPENING_HOURS } from "@/lib/config";
+import {
+  BagIcon,
+  ClockIcon,
+  InstagramIcon,
+  MapPinIcon,
+  TikTokIcon,
+} from "./Icons";
 import SectionHeading from "./SectionHeading";
 
 const focusRing =
@@ -20,14 +26,34 @@ export default function DeliveryInfo() {
           sub={`We're a delivery and collection kitchen in ${BUSINESS.area} — no dine-in, just fire, smoke and food that travels.`}
         />
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {/* Opening hours lead — the question visitors arrive with. */}
           <div className="rounded-2xl border border-cream-50/10 bg-char-900 p-6 sm:p-8">
             <ClockIcon className="size-6 text-ember-400" />
+            <h3 className="mt-4 text-lg font-bold text-cream-50">
+              Opening hours
+            </h3>
+            <dl className="mt-3 space-y-2 text-sm">
+              {OPENING_HOURS.display.map((row) => (
+                <div key={row.days} className="flex flex-wrap justify-between gap-x-4">
+                  <dt className="text-cream-400">{row.days}</dt>
+                  <dd className="font-semibold text-cream-50">{row.hours}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-xs text-cream-400">
+              We cook late — the 3am close is the following morning.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-cream-50/10 bg-char-900 p-6 sm:p-8">
+            <BagIcon className="size-6 text-ember-400" />
             <h3 className="mt-4 text-lg font-bold text-cream-50">Delivery</h3>
             <p className="mt-2 text-sm leading-relaxed text-cream-400">
-              Hot from the smoker to your door — order through Deliveroo and
-              follow your rider the whole way. Delivery areas, times and fees
-              vary a little by postcode, so pop yours in at checkout to check.
+              Hot from the smoker to your door — order through Deliveroo or
+              Uber Eats and follow it the whole way. Delivery areas, times and
+              fees vary a little by app and postcode, so pop yours in at
+              checkout to check.
             </p>
           </div>
 
@@ -53,6 +79,7 @@ export default function DeliveryInfo() {
 
         <p className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-cream-400">
           <InstagramIcon className="size-4 shrink-0 text-ember-400" />
+          <TikTokIcon className="size-4 shrink-0 text-ember-400" />
           <span>
             Questions? DM us on{" "}
             <a
@@ -62,6 +89,16 @@ export default function DeliveryInfo() {
               className={`rounded-sm font-semibold text-ember-400 transition-colors hover:text-ember-300 ${focusRing}`}
             >
               Instagram {BUSINESS.instagramHandle}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>{" "}
+            or follow the smoke on{" "}
+            <a
+              href={BUSINESS.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`rounded-sm font-semibold text-ember-400 transition-colors hover:text-ember-300 ${focusRing}`}
+            >
+              TikTok {BUSINESS.tiktokHandle}
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             {BUSINESS.contactEmail ? (

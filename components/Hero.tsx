@@ -30,14 +30,14 @@ export default function Hero() {
 
       <div className="mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end gap-6 px-4 pb-14 pt-36 sm:px-6 lg:px-8 lg:pb-20">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-ember-300">
-          Colombian &amp; Latin American smokehouse · Birmingham
+          Smoked &amp; grilled over real fire · Birmingham
         </p>
         <h1
           id="hero-heading"
           className="max-w-3xl font-display text-5xl uppercase leading-none tracking-wide text-cream-50 text-balance sm:text-6xl lg:text-7xl"
         >
           Real fire. Real smoke.{" "}
-          <span className="text-ember-400">Colombian soul.</span>
+          <span className="text-ember-400">Big flavour.</span>
         </h1>
         <p className="max-w-xl text-lg text-cream-200 text-pretty">
           Brisket, pork belly, birria and empanadas — smoked low and slow over

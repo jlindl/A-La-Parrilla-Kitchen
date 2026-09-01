@@ -8,8 +8,8 @@ const POINTS = [
   },
   {
     icon: SparklesIcon,
-    title: "Fresh Colombian flavours",
-    sub: "Chimichurri, guac & house sauces",
+    title: "House-made sauces",
+    sub: "Chimichurri, guac & fire-roasted pepper",
   },
   {
     icon: BagIcon,
@@ -19,7 +19,7 @@ const POINTS = [
   {
     icon: TagIcon,
     title: "Order in one tap",
-    sub: "Live tracking on Deliveroo",
+    sub: "On Deliveroo & Uber Eats",
   },
 ];
 

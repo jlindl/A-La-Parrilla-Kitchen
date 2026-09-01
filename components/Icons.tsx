@@ -88,6 +88,15 @@ export function InstagramIcon(props: IconProps) {
   );
 }
 
+export function TikTokIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M12 4v11a4 4 0 1 1-4-4" />
+      <path d="M12 4a5 5 0 0 0 5 5" />
+    </Svg>
+  );
+}
+
 export function ArrowRightIcon(props: IconProps) {
   return (
     <Svg {...props}>

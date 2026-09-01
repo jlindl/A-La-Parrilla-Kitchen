@@ -1,5 +1,5 @@
-import { BUSINESS } from "@/lib/config";
-import { InstagramIcon } from "./Icons";
+import { BUSINESS, OPENING_HOURS } from "@/lib/config";
+import { InstagramIcon, TikTokIcon } from "./Icons";
 import OrderCTAs from "./OrderCTAs";
 
 const focusRing =
@@ -32,16 +32,29 @@ export default function Footer() {
             </p>
             <p className="mt-4 text-sm text-cream-400">{BUSINESS.tagline}</p>
             <p className="mt-1 text-sm text-cream-400">{BUSINESS.addressLine}</p>
-            <a
-              href={BUSINESS.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`mt-4 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-cream-200 transition-colors hover:text-ember-300 ${focusRing}`}
-            >
-              <InstagramIcon className="size-4 text-ember-400" />
-              {BUSINESS.instagramHandle}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            <p className="mt-1 text-sm text-cream-400">{OPENING_HOURS.summary}</p>
+            <div className="mt-4 flex flex-col gap-2">
+              <a
+                href={BUSINESS.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-cream-200 transition-colors hover:text-ember-300 ${focusRing}`}
+              >
+                <InstagramIcon className="size-4 text-ember-400" />
+                {BUSINESS.instagramHandle}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a
+                href={BUSINESS.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-cream-200 transition-colors hover:text-ember-300 ${focusRing}`}
+              >
+                <TikTokIcon className="size-4 text-ember-400" />
+                {BUSINESS.tiktokHandle}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
           </div>
 
           <nav aria-label="Footer">
@@ -75,7 +88,7 @@ export default function Footer() {
             <strong className="font-semibold text-cream-200">Allergens:</strong>{" "}
             allergen information is available for every dish. If you have a
             food allergy or intolerance, please check the allergen details on
-            our Deliveroo listing — or message us — before you place your
+            Deliveroo or Uber Eats — or message us — before you place your
             order.
           </p>
           <p className="mt-3">
