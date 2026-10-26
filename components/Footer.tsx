@@ -95,6 +95,12 @@ export default function Footer() {
             © {year} {BUSINESS.name} · Delivery &amp; collection only ·{" "}
             {BUSINESS.addressLine}
           </p>
+          <p className="mt-2">
+            Website by{" "}
+            <a href="https://www.integrate-tech.co.uk" target="_blank" rel="noopener" className="underline underline-offset-4 hover:opacity-80">
+              Integrate Tech
+            </a>
+          </p>
         </div>
       </div>
     </footer>
