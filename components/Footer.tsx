@@ -1,4 +1,5 @@
 import { BUSINESS, OPENING_HOURS } from "@/lib/config";
+import { CookieSettingsLink } from "./analytics/CookieBanner";
 import { InstagramIcon, TikTokIcon } from "./Icons";
 import OrderCTAs from "./OrderCTAs";
 
@@ -94,6 +95,11 @@ export default function Footer() {
           <p className="mt-3">
             © {year} {BUSINESS.name} · Delivery &amp; collection only ·{" "}
             {BUSINESS.addressLine}
+          </p>
+          <p className="mt-2">
+            <CookieSettingsLink
+              className={`cursor-pointer rounded-sm underline underline-offset-4 hover:opacity-80 ${focusRing}`}
+            />
           </p>
           <p className="mt-2">
             Website by{" "}

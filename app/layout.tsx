@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Inter } from "next/font/google";
+import CookieBanner from "@/components/analytics/CookieBanner";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { BUSINESS } from "@/lib/config";
 import "./globals.css";
 
@@ -53,6 +55,9 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        {/* Google Analytics 4: Consent Mode v2, cookies only after "Accept" in the banner. */}
+        <GoogleAnalytics />
+        <CookieBanner />
       </body>
     </html>
   );
