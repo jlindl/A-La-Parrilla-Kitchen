@@ -9,14 +9,35 @@ import MobileOrderBar from "@/components/MobileOrderBar";
 import OrderOptions from "@/components/OrderOptions";
 import TrustBar from "@/components/TrustBar";
 import { BUSINESS, OPENING_HOURS, ORDER_PLATFORMS } from "@/lib/config";
+import { MENU } from "@/lib/menu";
 
 /** Local-business structured data for search engines. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   name: BUSINESS.name,
-  servesCuisine: ["Barbecue", "Grill", "Smokehouse"],
+  servesCuisine: ["Colombian", "Latin American", "Mexican", "Barbecue", "Smokehouse"],
   url: BUSINESS.siteUrl,
+  /* Built from the same MENU data the full menu section renders, so the
+     structured data can only ever list what the page shows. */
+  hasMenu: {
+    "@type": "Menu",
+    url: `${BUSINESS.siteUrl}/#full-menu`,
+    hasMenuSection: MENU.map((category) => ({
+      "@type": "MenuSection",
+      name: category.name,
+      hasMenuItem: category.items.map((item) => ({
+        "@type": "MenuItem",
+        name: item.name,
+        ...(item.description ? { description: item.description } : {}),
+        offers: {
+          "@type": "Offer",
+          price: item.price.toFixed(2),
+          priceCurrency: "GBP",
+        },
+      })),
+    })),
+  },
   sameAs: [BUSINESS.instagramUrl, BUSINESS.tiktokUrl],
   address: {
     "@type": "PostalAddress",

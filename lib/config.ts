@@ -73,8 +73,8 @@ export const BUSINESS = {
   tiktokUrl: "https://www.tiktok.com/@alaparrillakitche",
   tiktokHandle: "@alaparrillakitche",
 
-  /** TODO: set the production domain before go-live (used for metadata/SEO). */
-  siteUrl: "https://alaparrillakitchen.co.uk",
+  /** The live domain (used for metadata/SEO). The apex redirects to www. */
+  siteUrl: "https://www.alaparrilla.co.uk",
 
   /** TODO: add a public contact email when one exists — renders only if set. */
   contactEmail: null as string | null,
